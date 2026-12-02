@@ -1761,6 +1761,79 @@ describe('Stored Agents Handlers', () => {
       );
     });
 
+    it('should persist modelList updates on PATCH when code-backed agent owns model', async () => {
+      mockAgentsData.set('code-model-agent', {
+        id: 'code-model-agent',
+        name: 'Code Model Agent',
+        instructions: 'Prompt A',
+        model: { name: 'gpt-4.1', provider: 'openai' },
+        modelList: [{ id: 'primary', model: { name: 'gpt-4.1', provider: 'openai' }, enabled: true }],
+        activeVersionId: 'v-code-model-1',
+      });
+      const mastra = createMockMastra({
+        storage: mockStorage,
+        editor: mockEditor,
+        agents: {
+          'code-model-agent': {
+            source: 'code',
+            __getEditorConfig: () => ({ instructions: true, model: true }),
+          },
+        },
+      });
+
+      const updatedModelList = [{ id: 'primary', model: { name: 'gpt-4o', provider: 'openai' }, enabled: true }];
+
+      await UPDATE_STORED_AGENT_ROUTE.handler({
+        ...createTestContext(mastra),
+        storedAgentId: 'code-model-agent',
+        instructions: 'Prompt B',
+        modelList: updatedModelList,
+      });
+
+      expect(mockAgentsStore.update).toHaveBeenCalledWith(
+        expect.objectContaining({
+          id: 'code-model-agent',
+          instructions: 'Prompt B',
+          modelList: updatedModelList,
+        }),
+      );
+    });
+
+    it('should strip modelList on PATCH when code-backed agent does not own model', async () => {
+      mockAgentsData.set('code-no-model-agent', {
+        id: 'code-no-model-agent',
+        name: 'Code No Model Agent',
+        instructions: 'Prompt A',
+        model: { name: 'gpt-4.1', provider: 'openai' },
+        activeVersionId: 'v-code-no-model-1',
+      });
+      const mastra = createMockMastra({
+        storage: mockStorage,
+        editor: mockEditor,
+        agents: {
+          'code-no-model-agent': {
+            source: 'code',
+            __getEditorConfig: () => ({ instructions: true, model: false }),
+          },
+        },
+      });
+
+      await UPDATE_STORED_AGENT_ROUTE.handler({
+        ...createTestContext(mastra),
+        storedAgentId: 'code-no-model-agent',
+        instructions: 'Prompt B',
+        modelList: [{ id: 'primary', model: { name: 'gpt-4o', provider: 'openai' }, enabled: true }],
+      });
+
+      expect(mockAgentsStore.update).toHaveBeenCalledWith(
+        expect.objectContaining({
+          id: 'code-no-model-agent',
+          instructions: 'Prompt B',
+          modelList: undefined,
+        }),
+      );
+    });
+
     it('should allow updating memory to null to disable memory', async () => {
       // Set up an agent with memory configured
       mockAgentsData.set('memory-test', {
