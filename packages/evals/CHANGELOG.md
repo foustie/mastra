@@ -1,5 +1,14 @@
 # @mastra/evals
 
+## 1.10.13-alpha.4
+
+### Patch Changes
+
+- Fixed negated eval matchers passing when the test setup is wrong. `expect(result).not.toHaveScoreAbove(...)` and the other matchers now fail when the result wasn't awaited, the scorer name has a typo, or no gates or thresholds were configured. Scorer ids that contain a dot, such as `judge-gpt-4.1`, are now found. ([#32270](https://github.com/mastra-ai/mastra/pull/32270))
+
+- Updated dependencies [[`166a7ce`](https://github.com/mastra-ai/mastra/commit/166a7ce3e9e16e8291ea90cd99631809ab6f5dd2), [`28664c2`](https://github.com/mastra-ai/mastra/commit/28664c2afb7258994a7019a1932abf3c687d708b), [`0692d63`](https://github.com/mastra-ai/mastra/commit/0692d63d818effaa08df8e81d29e1b7541f75e40)]:
+  - @mastra/core@1.87.0-alpha.21
+
 ## 1.10.13-alpha.3
 
 ### Patch Changes

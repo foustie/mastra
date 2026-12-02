@@ -1,5 +1,13 @@
 # @mastra/express
 
+## 1.5.31-alpha.21
+
+### Patch Changes
+
+- Updated dependencies [[`166a7ce`](https://github.com/mastra-ai/mastra/commit/166a7ce3e9e16e8291ea90cd99631809ab6f5dd2), [`28664c2`](https://github.com/mastra-ai/mastra/commit/28664c2afb7258994a7019a1932abf3c687d708b), [`0692d63`](https://github.com/mastra-ai/mastra/commit/0692d63d818effaa08df8e81d29e1b7541f75e40), [`9e354ea`](https://github.com/mastra-ai/mastra/commit/9e354eafd0a7c744fc10712b7bae192da0ba76d3)]:
+  - @mastra/core@1.87.0-alpha.21
+  - @mastra/server@1.87.0-alpha.21
+
 ## 1.5.31-alpha.20
 
 ### Patch Changes

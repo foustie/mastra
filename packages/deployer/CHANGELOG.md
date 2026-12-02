@@ -1,5 +1,27 @@
 # @mastra/deployer
 
+## 1.87.0-alpha.21
+
+### Patch Changes
+
+- dependencies updates: ([#29342](https://github.com/mastra-ai/mastra/pull/29342))
+  - Updated dependency [`@babel/core@^8.1.4` ↗︎](https://www.npmjs.com/package/@babel/core/v/8.1.4) (from `^8.0.9`, in `dependencies`)
+  - Updated dependency [`@babel/traverse@^8.1.4` ↗︎](https://www.npmjs.com/package/@babel/traverse/v/8.1.4) (from `^8.0.7`, in `dependencies`)
+
+- Fixed thread titles never being saved on serverless deployments. Title generation runs after the response is sent, and Cloudflare Workers, Netlify, and Vercel stopped the request before it finished. The built-in agent routes (generate, stream, tool approval, resume, Responses API, A2A, and built-in MCP tools) now pass the platform's `waitUntil` to the agent, so background title generation completes. ([#32141](https://github.com/mastra-ai/mastra/pull/32141))
+
+  The Hono adapter reads `waitUntil` from Cloudflare's execution context or Netlify's function context automatically. On Vercel, the generated entry passes it in. You can also set it yourself:
+
+  ```ts
+  import { waitUntil } from '@vercel/functions';
+
+  const server = new MastraServer({ app, mastra, waitUntil });
+  ```
+
+- Updated dependencies [[`166a7ce`](https://github.com/mastra-ai/mastra/commit/166a7ce3e9e16e8291ea90cd99631809ab6f5dd2), [`28664c2`](https://github.com/mastra-ai/mastra/commit/28664c2afb7258994a7019a1932abf3c687d708b), [`0692d63`](https://github.com/mastra-ai/mastra/commit/0692d63d818effaa08df8e81d29e1b7541f75e40), [`9e354ea`](https://github.com/mastra-ai/mastra/commit/9e354eafd0a7c744fc10712b7bae192da0ba76d3)]:
+  - @mastra/core@1.87.0-alpha.21
+  - @mastra/server@1.87.0-alpha.21
+
 ## 1.87.0-alpha.20
 
 ### Patch Changes

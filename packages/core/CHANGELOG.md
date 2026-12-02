@@ -1,5 +1,15 @@
 # @mastra/core
 
+## 1.87.0-alpha.21
+
+### Patch Changes
+
+- Fixed parked tool approval reconciliation so failed automatic decisions can be retried without blocking later approvals and results from a previously active thread are ignored. ([#32157](https://github.com/mastra-ai/mastra/pull/32157))
+
+- Fixed `webSearchTool` failing on Mastra Gateway chat-endpoint models from providers without a native web search tool, such as DeepSeek. These models threw "The built-in webSearchTool supports OpenAI, Anthropic, Google, and xAI models" when the agent prepared its tools; durable agents logged it and ran the turn without any tools. Models returned by `MastraGateway.resolveLanguageModel()` for the chat endpoint and passed to an agent directly hit the same error for every provider. All of these now use the gateway's own web search, which works for any tool-calling model on that endpoint. Anthropic models on a gateway OAuth connection keep the native Anthropic web search. Models called directly through a provider without native web search still raise the same error. ([#32241](https://github.com/mastra-ai/mastra/pull/32241))
+
+- `queueSignal` and `queueMessage` now wait for the thread's run to finish when that run is in another process. Before, the queued input was handed to the other process's run and joined the turn in flight. The handoff now marks the input as queued, and the process holding the thread runs it after the current run ends. Each queued input gets its own turn, except input handed to a run that keeps its signals in storage: everything handed to that run is answered together in one turn (#29521). ([#32093](https://github.com/mastra-ai/mastra/pull/32093))
+
 ## 1.87.0-alpha.20
 
 ### Patch Changes

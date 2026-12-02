@@ -1,5 +1,16 @@
 # @mastra/factory
 
+## 0.32.0-alpha.22
+
+### Patch Changes
+
+- MastraFactory now refuses to start when `experimentalWorkflowStorageV2` is on but the storage adapter doesn't support workflow storage v2. Before, the error only appeared on the first board or environment build run. ([#32133](https://github.com/mastra-ai/mastra/pull/32133))
+
+- Updated dependencies [[`166a7ce`](https://github.com/mastra-ai/mastra/commit/166a7ce3e9e16e8291ea90cd99631809ab6f5dd2), [`28664c2`](https://github.com/mastra-ai/mastra/commit/28664c2afb7258994a7019a1932abf3c687d708b), [`0692d63`](https://github.com/mastra-ai/mastra/commit/0692d63d818effaa08df8e81d29e1b7541f75e40)]:
+  - @mastra/core@1.87.0-alpha.21
+  - @mastra/code-sdk@1.22.0-alpha.21
+  - @mastra/mcp@2.12.0-alpha.3
+
 ## 0.32.0-alpha.21
 
 ### Minor Changes

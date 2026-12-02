@@ -1,5 +1,17 @@
 # @mastra/temporal
 
+## 0.6.4-alpha.21
+
+### Patch Changes
+
+- dependencies updates: ([#29342](https://github.com/mastra-ai/mastra/pull/29342))
+  - Updated dependency [`@babel/generator@^8.1.4` ↗︎](https://www.npmjs.com/package/@babel/generator/v/8.1.4) (from `^8.0.6`, in `dependencies`)
+  - Updated dependency [`@babel/parser@^8.1.3` ↗︎](https://www.npmjs.com/package/@babel/parser/v/8.1.3) (from `^8.0.8`, in `dependencies`)
+  - Updated dependency [`@babel/types@^8.1.3` ↗︎](https://www.npmjs.com/package/@babel/types/v/8.1.3) (from `^8.0.8`, in `dependencies`)
+- Updated dependencies [[`f4b3901`](https://github.com/mastra-ai/mastra/commit/f4b3901b13c15d13b1d0a409c8eabc33f82ce1b9), [`166a7ce`](https://github.com/mastra-ai/mastra/commit/166a7ce3e9e16e8291ea90cd99631809ab6f5dd2), [`28664c2`](https://github.com/mastra-ai/mastra/commit/28664c2afb7258994a7019a1932abf3c687d708b), [`0692d63`](https://github.com/mastra-ai/mastra/commit/0692d63d818effaa08df8e81d29e1b7541f75e40), [`9e354ea`](https://github.com/mastra-ai/mastra/commit/9e354eafd0a7c744fc10712b7bae192da0ba76d3)]:
+  - @mastra/deployer@1.87.0-alpha.21
+  - @mastra/core@1.87.0-alpha.21
+
 ## 0.6.4-alpha.20
 
 ### Patch Changes
